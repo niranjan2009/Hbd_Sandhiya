@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 18th Birthday, Sandhiya</title>
+  <meta name="description" content="A birthday surprise for Sandhiya Anbalagan">
+
+  <!-- Fonts: Playfair Display for the emotional headline moments, Quicksand for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+       Shown first. Stays up until the photo + music have actually
+       loaded (see script.js) — the progress bar reflects real
+       asset progress, it never jumps straight to 100%.
+  ============================================================= -->
+  <div id="loading-screen" class="screen" role="status" aria-live="polite">
+    <div class="loading-bg" aria-hidden="true">
+      <div class="particles" id="loading-particles"></div>
+    </div>
+
+    <div class="loading-content">
+      <div class="loading-rings" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="loading-message">Preparing something special for Sandhiya&hellip;</p>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-percent" id="progress-percent">0%</p>
+
+      <div class="loading-error" id="loading-error" hidden>
+        <p>Something didn&rsquo;t quite load. No worries &mdash; let&rsquo;s try again.</p>
+        <button type="button" id="retry-btn" class="retry-btn">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       WELCOME SCREEN — the surprise button
+  ============================================================= -->
+  <div id="welcome-screen" class="screen" hidden>
+    <div class="welcome-decor" id="welcome-decor" aria-hidden="true"></div>
+
+    <div class="welcome-content">
+      <p class="welcome-kicker">A little something for you,</p>
+      <button type="button" id="open-surprise-btn" class="surprise-btn">
+        <span class="surprise-btn-label">Open your surprise</span>
+        <span class="surprise-btn-sparkle" aria-hidden="true">&#10024;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN EXPERIENCE
+  ============================================================= -->
+  <main id="main-experience" hidden>
+
+    <!-- HERO -->
+    <section class="section hero" id="hero">
+      <div class="decor hero-decor" id="hero-decor" aria-hidden="true"></div>
+      <p class="hero-eyebrow">Eighteen years of you</p>
+      <h1 class="hero-title">
+        <span class="hero-line hero-line--one">Happy 18th Birthday</span>
+        <span class="hero-line hero-line--two">Sandhiya Anbalagan</span>
+      </h1>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- PHOTO -->
+    <section class="section photo-section" id="photo">
+      <figure class="photo-frame">
+        <img src="assets/sandhiya.jpg" alt="Sandhiya" id="bday-photo">
+      </figure>
+      <p class="photo-caption">A beautiful person deserves a beautiful day.</p>
+    </section>
+
+    <!-- MESSAGE -->
+    <section class="section message-section" id="message">
+      <p class="birthday-message">
+        Today is more than just another birthday. It marks the beginning of a
+        beautiful new chapter. May your 18th year bring you wonderful
+        opportunities, unforgettable memories, endless happiness, courage to
+        follow your dreams, and countless reasons to smile. Keep being the
+        wonderful person you are. You deserve all the beautiful things life
+        has to offer.
+      </p>
+      <p class="birthday-message-signoff">Happy 18th Birthday, Sandhiya!</p>
+    </section>
+
+    <!-- SURPRISES -->
+    <section class="section surprises-section" id="surprises">
+      <h2 class="surprises-title">A few little surprises</h2>
+
+      <div class="surprise-grid">
+
+        <!-- Surprise 1: tap for hearts -->
+        <div class="surprise-card">
+          <h3>Fill this space with hearts</h3>
+          <p>Tap or click anywhere below.</p>
+          <div
+            class="hearts-field"
+            id="hearts-field"
+            tabindex="0"
+            role="button"
+            aria-label="Tap or press enter to release hearts"
+          ></div>
+        </div>
+
+        <!-- Surprise 2: make a wish -->
+        <div class="surprise-card surprise-card--center">
+          <h3>Make a wish</h3>
+          <button type="button" id="wish-btn" class="pill-btn">
+            Make a wish &#10024;
+          </button>
+          <p class="wish-reveal" id="wish-reveal" hidden>
+            Close your eyes, Sandhiya &mdash; whatever you wished for,
+            I hope it finds its way to you.
+          </p>
+        </div>
+
+        <!-- Surprise 3: gift box -->
+        <div class="surprise-card surprise-card--center">
+          <h3>Open your little gift</h3>
+          <button
+            type="button"
+            id="gift-box"
+            class="gift-box"
+            aria-label="Open your gift"
+            aria-expanded="false"
+          >
+            <span class="gift-lid" aria-hidden="true"></span>
+            <span class="gift-base" aria-hidden="true"></span>
+            <span class="gift-ribbon" aria-hidden="true"></span>
+          </button>
+          <p class="gift-reveal" id="gift-reveal" hidden>
+            Inside this little box is just one thing: how glad I am
+            that you exist.
+          </p>
+        </div>
+
+        <!-- Surprise 4: celebration mode -->
+        <div class="surprise-card surprise-card--center">
+          <h3>One more thing</h3>
+          <button type="button" id="celebrate-btn" class="pill-btn pill-btn--alt">
+            Start the celebration &#127881;
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="section final-section" id="final">
+      <div class="decor final-decor" id="final-decor" aria-hidden="true"></div>
+      <h2 class="final-title">Once again, happy 18th birthday, Sandhiya! &#128147;</h2>
+      <p class="final-subtitle">May your next chapter be even more beautiful than your dreams.</p>
+      <p class="credit">Made by Niranjan</p>
+    </section>
+
+  </main>
+
+  <!-- Audio element: not preloaded via the attribute (some mobile browsers ignore
+       it anyway) — script.js drives real preloading and playback -->
+  <audio id="bday-music" src="assets/music.mp3" loop preload="none"></audio>
+
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    hidden
+    aria-pressed="false"
+    aria-label="Play music"
+  >
+    <span class="music-icon" aria-hidden="true">&#9834;</span>
+    <span class="music-status">Music off</span>
+  </button>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
